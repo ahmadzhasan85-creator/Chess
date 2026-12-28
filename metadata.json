@@ -1,0 +1,6 @@
+{
+  "name": "شطرنج كلاسيكي - Classic Chess",
+  "description": "لعبة شطرنج تفاعلية متكاملة بواجهة قريبة من Chess.com في ملف HTML واحد مع ذكاء اصطناعي، مؤقت، سجل نقلات SAN، لوحة تقييم، وتنبيه الأخطاء الفادحة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

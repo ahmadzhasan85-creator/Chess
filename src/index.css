@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-chess-canvas: #302e2b;
+  --color-chess-panel: #262421;
+  --color-chess-inset: #21201d;
+  --color-chess-rail: #1f1e1b;
+  --color-chess-surface: #383531;
+  --color-chess-border: #3c3a37;
+  --color-chess-green: #81b64c;
+  --color-chess-green-hover: #95cb5d;
+  --color-chess-green-lip: #537a32;
+  --color-sq-light: #ebecd0;
+  --color-sq-dark: #779556;
+  --color-sq-last-light: #f5f682;
+  --color-sq-last-dark: #baca44;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  min-height: 100%;
+  background-color: #302e2b;
+  color: #f3f2ef;
+  font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.chess-btn-primary {
+  background-color: #81b64c;
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #537a32;
+  transition: background-color 140ms ease, transform 80ms ease, box-shadow 80ms ease;
+}
+
+.chess-btn-primary:hover:not(:disabled) {
+  background-color: #93c75c;
+}
+
+.chess-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #537a32;
+}
+
+.chess-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chess-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.chess-scrollbar::-webkit-scrollbar-thumb {
+  background: #46433e;
+  border-radius: 3px;
+}
+
+.chess-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes piecePop {
+  0% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.animate-piece-pop {
+  animation: piecePop 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-badge-pop {
+  animation: badgePop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
